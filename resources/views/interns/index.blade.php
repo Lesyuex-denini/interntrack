@@ -11,6 +11,7 @@
         @foreach ($interns as $intern)
         <li>
             {{ $intern->name}}-{{$intern->email}}({{$intern->school}})
+            <a href="{{ route('interns.edit', $intern) }}">Edit</a>
         </li>
         @endforeach
     </ul>

@@ -15,6 +15,5 @@ Route::get('/interns', [InternController::class, 'index'])->name('interns.index'
 Route::get('/interns/create', [InternController::class, 'create'])->name('interns.create');
 Route::post('/interns', [InternController::class, 'store'])->name('interns.store');
 
-
-
-
+Route::get('/interns/{intern}/edit', [InternController::class, 'edit'])->name('interns.edit');
+Route::put('/interns/{intern}', [InternController::class, 'update'])->name('interns.update');

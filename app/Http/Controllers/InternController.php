@@ -30,4 +30,21 @@ class InternController extends Controller
         Intern::create ($request->only(['name', 'email', 'school']));
         return redirect()->route('interns.index');
     }
+
+    public function edit(Intern $intern)
+    {
+        return view('interns.edit', compact('intern'));
+    }
+
+    public function update(Request $request, Intern $intern)
+    {
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required|email|unique:interns,email,' . $intern->id,
+            'school' => 'required'
+        ]);
+
+        $intern->update($request->only(['name', 'email', 'school']));
+        return redirect()->route('interns.index');
+    }
 }
